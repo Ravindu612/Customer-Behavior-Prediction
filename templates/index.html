@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title-banner"><strong>CUSTOMER   BEHAVIOR   PREDICTION   SYSTEM</strong></h1>
+<p>Enter customer details to predict behavior patterns and preferences</p>
+
+
+<div class="card">
+    <form action="/predict" method="post" class="form-grid">
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" placeholder="e.g., 30" required>
+            <small>Customer's age in years</small>
+        </div>
+
+        <div class="form-group">
+            <label>Annual Income</label>
+            <input type="number" name="income" placeholder="e.g., 45000" required>
+            <small>Customer's estimated annual income</small>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <small>Select the customer's gender</small>
+        </div>
+
+        <div class="form-group">
+            <label>Education</label>
+            <select name="education" required>
+                <option value="">Select education level</option>
+                <option value="HighSchool">High School</option>
+                <option value="College">College</option>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Masters">Masters</option>
+            </select>
+            <small>Highest education level of the customer</small>
+        </div>
+
+        <div class="form-group">
+            <label>Region</label>
+            <select name="region" required>
+                <option value="">Select region</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="East">East</option>
+                <option value="West">West</option>
+            </select>
+            <small>Customer's geographical region</small>
+        </div>
+
+        <div class="form-group">
+            <label>Annual Purchase Amount</label>
+            <input type="number" name="purchase_amount" placeholder="e.g., 12000" required>
+            <small>Total amount spent by the customer in a year</small>
+        </div>
+
+        <div class="form-group">
+            <label>Promotion Usage</label>
+            <select name="promotion_usage" required>
+                <option value="">Select promotion usage</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+            <small>Select Yes if the customer uses promotions or discounts</small>
+        </div>
+
+        <div class="form-action">
+            <button type="submit">Predict Customer Behavior</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- 🔥 POPUP MODAL -->
+{% if summary %}
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <h2>PREDICTED CUSTOMER BEHAVIOR</h2>
+
+        <div class="prediction-box">
+            {{ summary }}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="info-card">
+    <h2>Model Performance</h2>
+
+    <p1>
+        The average prediction accuracy of the Purchase Frequency and Product Category models is approximately <strong>75%</strong>. 
+        The Satisfaction Level prediction model achieves an accuracy of <strong>54%</strong>.
+    </p1>
+
+    <p1>
+        The lower accuracy in satisfaction prediction is expected, as customer satisfaction can be influenced by hidden or subjective factors 
+        that are not fully captured.
+    </p1>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("resultModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("resultModal").style.display = "none";
+}
+
+// Auto open popup when result exists
+window.onload = function() {
+    const modal = document.getElementById("resultModal");
+    if (modal) {
+        modal.style.display = "flex";
+    }
+}
+</script>
+
+{% endblock %}

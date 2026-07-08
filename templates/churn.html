@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title-banner"><strong>CUSTOMER   CHURN   PREDICTION   SYSTEM</strong></h1>
+<p>Enter customer details to predict churn</p>
+
+<div class="card">
+    <form action="/predict_churn" method="post" class="form-grid">
+
+        <!-- AGE -->
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="Age" placeholder="e.g., 30" required>
+        </div>
+
+        <!-- GENDER -->
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="Gender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <!-- TENURE -->
+        <div class="form-group">
+            <label>Tenure (Months)</label>
+            <input type="number" name="Tenure" placeholder="e.g., 12">
+            <small>How long the customer has been using the service</small>
+        </div>
+
+        <!-- USAGE FREQUENCY -->
+        <div class="form-group">
+            <label>Usage Frequency</label>
+            <input type="number" name="Usage_Frequency" placeholder="e.g., 10">
+            <small>How often the customer uses the service (per month)</small>
+        </div>
+
+        <!-- SUPPORT CALLS -->
+        <div class="form-group">
+            <label>Support Calls</label>
+            <input type="number" name="Support_Calls" placeholder="e.g., 2">
+            <small>Number of times customer contacted support</small>
+        </div>
+
+        <!-- PAYMENT DELAY -->
+        <div class="form-group">
+            <label>Payment Delay (Days)</label>
+            <input type="number" name="Payment_Delay" placeholder="e.g., 5">
+            <small>Number of days payment is delayed</small>
+        </div>
+
+        <!-- SUBSCRIPTION -->
+        <div class="form-group">
+            <label>Subscription Type</label>
+            <select name="Subscription_Type" required>
+                <option value="">Select</option>
+                <option value="Basic">Basic</option>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+            </select>
+        </div>
+
+        <!-- CONTRACT -->
+        <div class="form-group">
+            <label>Contract Length</label>
+            <select name="Contract_Length" required>
+                <option value="">Select</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Annual">Annual</option>
+            </select>
+        </div>
+
+        <div class="form-action">
+            <button type="submit">Predict Churn</button>
+        </div>
+
+    </form>
+</div>
+
+{% if prediction %}
+<div id="churnModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeChurnModal()">&times;</span>
+
+        <h2>CHURN PREDICTION RESULT</h2>
+
+        <div class="prediction-box">
+            {{ prediction }}
+        </div>
+
+        {% if probability %}
+        <div class="confidence-box">
+            <h3>Prediction Confidence</h3>
+            <p1>{{ probability }}</p1>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="info-card">
+    <h2>Model Performance</h2>
+
+    <ul>
+        <li>Churn Prediction Model Accuracy: <strong>96%</strong></li>
+        <li>The model predicts whether a customer is likely to churn based on usage and subscription behavior.</li>
+        <li>The result is shown together with churn probability to improve interpretability.</li>
+    </ul>
+</div>
+
+<script>
+function closeChurnModal() {
+    document.getElementById("churnModal").style.display = "none";
+}
+
+window.onload = function() {
+    const modal = document.getElementById("churnModal");
+    if (modal) {
+        modal.style.display = "flex";
+    }
+}
+</script>
+
+{% endblock %}

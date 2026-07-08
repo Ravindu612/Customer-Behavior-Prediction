@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title-banner"><strong>CUSTOMER INSIGHTS DASHBOARD</strong></h1>
+<p>Descriptive analytics and visual insights from the customer behavior dataset</p>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <h3>Total Customers</h3>
+        <p>{{ total_customers }}</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Average Income</h3>
+        <p>{{ income_avg }}</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Average Purchase</h3>
+        <p>{{ purchase_avg }}</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Income Range</h3>
+        <p>{{ income_min }} - {{ income_max }}</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card chart-card">
+        <h3>Age Distribution</h3>
+        <canvas id="ageDistChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Gender Distribution</h3>
+        <canvas id="genderChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Education Distribution</h3>
+        <canvas id="educationChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Region Distribution</h3>
+        <canvas id="regionChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Purchase Frequency</h3>
+        <canvas id="frequencyChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Satisfaction Levels</h3>
+        <canvas id="satisfactionChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Product Category Interest</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Loyalty Distribution</h3>
+        <canvas id="loyaltyChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Income Levels</h3>
+        <canvas id="incomeLevelChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Purchase Levels</h3>
+        <canvas id="purchaseLevelChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Average Purchase by Product Category</h3>
+        <canvas id="avgPurchaseCategoryChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Average Income by Region</h3>
+        <canvas id="avgIncomeRegionChart"></canvas>
+    </div>
+
+    <div class="card chart-card wide-card">
+        <h3>Income vs Purchase Amount</h3>
+        <canvas id="scatterChart"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ageDistributionData = {{ age_distribution | tojson }};
+const genderData = {{ gender_data | tojson }};
+const educationData = {{ education_data | tojson }};
+const regionData = {{ region_data | tojson }};
+const loyaltyData = {{ loyalty_counts | tojson }};
+const frequencyData = {{ purchase_frequency_data | tojson }};
+const categoryData = {{ product_category_data | tojson }};
+const satisfactionData = {{ satisfaction_level_data | tojson }};
+const incomeLevelData = {{ income_level_data | tojson }};
+const purchaseLevelData = {{ purchase_level_data | tojson }};
+const avgPurchaseCategoryData = {{ avg_purchase_by_category | tojson }};
+const avgIncomeRegionData = {{ avg_income_by_region | tojson }};
+const scatterDataRaw = {{ scatter_data | tojson }};
+
+function createBarChart(id, chartData, label) {
+    new Chart(document.getElementById(id), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(chartData),
+            datasets: [{
+                label: label,
+                data: Object.values(chartData)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+function createPieChart(id, chartData) {
+    new Chart(document.getElementById(id), {
+        type: 'pie',
+        data: {
+            labels: Object.keys(chartData),
+            datasets: [{
+                data: Object.values(chartData)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+createBarChart("ageDistChart", ageDistributionData, "Customers");
+createPieChart("genderChart", genderData);
+createBarChart("educationChart", educationData, "Customers");
+createBarChart("regionChart", regionData, "Customers");
+createBarChart("frequencyChart", frequencyData, "Customers");
+createPieChart("satisfactionChart", satisfactionData);
+createBarChart("categoryChart", categoryData, "Customers");
+createPieChart("loyaltyChart", loyaltyData);
+createBarChart("incomeLevelChart", incomeLevelData, "Customers");
+createBarChart("purchaseLevelChart", purchaseLevelData, "Customers");
+createBarChart("avgPurchaseCategoryChart", avgPurchaseCategoryData, "Average Purchase");
+createBarChart("avgIncomeRegionChart", avgIncomeRegionData, "Average Income");
+
+const scatterPoints = scatterDataRaw.map(item => ({
+    x: item.income,
+    y: item.purchase_amount
+}));
+
+new Chart(document.getElementById("scatterChart"), {
+    type: "scatter",
+    data: {
+        datasets: [{
+            label: "Income vs Purchase Amount",
+            data: scatterPoints
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: "Income"
+                }
+            },
+            y: {
+                title: {
+                    display: true,
+                    text: "Purchase Amount"
+                }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
